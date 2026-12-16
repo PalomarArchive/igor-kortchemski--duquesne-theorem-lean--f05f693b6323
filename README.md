@@ -1,9 +1,14 @@
 # A simple proof of Duquesne's theorem on contour processes of conditioned Galton–Watson trees
 
-Status, 16 December 2026: a local run of the Comparator tools (statement comparison, axiom check,
-`leanchecker` and NanoDa replay, with `scripts/local_compare.py`) passed on this repository's
-first commit, `bbcbd72`. The official Palomar preflight has not been run. CI has not run yet:
-the [workflow](.github/workflows/lean_action_ci.yml) will run on the first push.
+[![CI](https://github.com/igor-kortchemski/duquesne-theorem-lean/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/duquesne-theorem-lean/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
+
+Status, December 2026: on commit `14c6d6f`, the submitter's
+[Palomar full mechanical preflight](https://github.com/igor-kortchemski/duquesne-theorem-lean/actions/runs/49845396413) passed (comparison of the
+Challenge and the Solution, permitted axioms, kernel replay by the Lean kernel, con-ron and
+NanoDa) and [CI](https://github.com/igor-kortchemski/duquesne-theorem-lean/actions/runs/49845365568) passed; later commits change documentation only.
+A local run of the Comparator tools with `scripts/local_compare.py` also passed on the first
+commit, `bbcbd72`. The preflight is distinct from Palomar's own verification of a submitted
+commit. The CI badge shows the build of the current `main`.
 
 Lean 4 formalization of *A simple proof of Duquesne's theorem on contour processes of conditioned
 Galton–Watson trees* by Igor Kortchemski ([arXiv:1109.4138v3](https://arxiv.org/abs/1109.4138v3)),

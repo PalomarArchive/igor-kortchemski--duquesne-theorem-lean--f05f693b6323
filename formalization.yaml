@@ -258,8 +258,10 @@ review:
     re-audited by a model of a different family from its author. On 16
     December 2026 a local run of the Comparator tools (statement comparison,
     axiom check, leanchecker and NanoDa replay) passed on this repository's
-    first commit, bbcbd72. CI has not run
-    yet, and the official Palomar preflight has not been run.
+    first commit, bbcbd72. On commit 14c6d6f (later commits change
+    documentation only) CI and the submitter's Palomar full mechanical
+    preflight (palomar-standard-v1, request dfq12b4vslj6) passed; the
+    preflight is distinct from Palomar's verification of a submitted commit.
 alignment:
   namespace: DuquesneTheorem
   statements:

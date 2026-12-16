@@ -23,9 +23,11 @@ does not log every Lean edit.
   subcritical case mentioned in Remark 3) are not formalized. The repository also proves
   `mainAssumptions_witness`, which shows that the standing assumptions are satisfiable; it is a
   sanity check, not a result of the paper.
-- **Lean repository and revision:** the planned public repository is
-  `igor-kortchemski/duquesne-theorem-lean` on GitHub. It is not published yet. The local Comparator run
-  below was made on this repository's first commit, `bbcbd72`
+- **Lean repository and revision:**
+  [`igor-kortchemski/duquesne-theorem-lean`](https://github.com/igor-kortchemski/duquesne-theorem-lean)
+  on GitHub. CI and the Palomar full preflight below ran on commit `14c6d6f`
+  (`14c6d6f84a002a4a804972f4564b626fb56809c4`); later commits change documentation only. The local
+  Comparator run below was made on this repository's first commit, `bbcbd72`
   (`bbcbd72c3ca5f3d32275cf57c066807b0c84aafb`). The freeze and axiom checks and the audits were
   made on development commit `5d1a604`, whose Lean code differs from it only in module comments.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib `v4.35.0`
@@ -377,8 +379,13 @@ the project's records, which are not part of the repository.
   no error output. **passed**
 - **CI:** the workflow `.github/workflows/lean_action_ci.yml` builds `DuquesneTheorem` and
   `Solution` with warnings as errors, elaborates the Challenge and checks the axioms of the 18
-  declarations. **not run** (the repository is not public yet).
-- **Full Palomar verification:** **not run**.
+  declarations. **passed** on `14c6d6f` ([run 49845365568](https://github.com/igor-kortchemski/duquesne-theorem-lean/actions/runs/49845365568)).
+- **Palomar full mechanical preflight** (the submitter's, profile `palomar-standard-v1`, pipeline
+  `371b102`, request `dfq12b4vslj6`): status `pass` on `14c6d6f`, with the Challenge trusted
+  (Mathlib only), 100 compared declarations, permitted axioms only, and the Lean kernel, con-ron
+  (71,289 declarations) and NanoDa accepting the Solution; one warning, that the Challenge exceeds
+  the preferred 32 KiB / 300-line review surface ([run 49845396413](https://github.com/igor-kortchemski/duquesne-theorem-lean/actions/runs/49845396413)). This is a
+  predictive check, distinct from Palomar's own verification of a submitted commit. **passed**
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms.
 They do not show that the statements say what the paper says, and a Challenge and a Solution can
@@ -416,13 +423,13 @@ No transcripts are included. No human line-by-line review of the proofs is claim
 
 No coverage obligation remains: all 17 in-scope results are proved. What remains open:
 
-1. **The release revision.** The public repository is still to be created. Any change to
-   sources, dependencies or configuration after `bbcbd72` requires the affected checks to be run
-   again.
-2. **CI** has not run; it will run on the first push.
+1. **The release revision.** Any change to sources, dependencies or configuration after
+   `14c6d6f` requires the affected checks to be run again.
+2. **Challenge size.** The Challenge (989 lines) exceeds Palomar's preferred review surface,
+   because it restates the construction lemmas used inside the definitions.
 3. **Comparator scope.** Remark 2 is not in the Challenge, so for it statement preservation rests
    on the freeze record and the audits.
 4. **The written proofs.** Where a library theorem replaces the paper's argument (D9), the written
    proof is not checked by Lean. The extension of the results other than Theorem 1 to the whole
    domain of attraction (D1) is not formally verified.
-5. **Official Palomar verification:** not run.
+5. **Palomar registration:** not submitted.
