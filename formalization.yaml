@@ -257,8 +257,8 @@ review:
     author ratified the statements of all 17 results before proof work. Every proof was
     re-audited by a model of a different family from its author. On 16
     December 2026 a local run of the Comparator tools (statement comparison,
-    axiom check, leanchecker and NanoDa replay) passed on the sources of this
-    repository's first commit, at development commit 5d1a604. CI has not run
+    axiom check, leanchecker and NanoDa replay) passed on this repository's
+    first commit, bbcbd72. CI has not run
     yet, and the official Palomar preflight has not been run.
 alignment:
   namespace: DuquesneTheorem

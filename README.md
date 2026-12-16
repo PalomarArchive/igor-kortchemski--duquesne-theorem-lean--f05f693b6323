@@ -1,8 +1,8 @@
 # A simple proof of Duquesne's theorem on contour processes of conditioned Galton–Watson trees
 
 Status, 16 December 2026: a local run of the Comparator tools (statement comparison, axiom check,
-`leanchecker` and NanoDa replay, with `scripts/local_compare.py`) passed on the sources of this
-repository's first commit. The official Palomar preflight has not been run. CI has not run yet:
+`leanchecker` and NanoDa replay, with `scripts/local_compare.py`) passed on this repository's
+first commit, `bbcbd72`. The official Palomar preflight has not been run. CI has not run yet:
 the [workflow](.github/workflows/lean_action_ci.yml) will run on the first push.
 
 Lean 4 formalization of *A simple proof of Duquesne's theorem on contour processes of conditioned

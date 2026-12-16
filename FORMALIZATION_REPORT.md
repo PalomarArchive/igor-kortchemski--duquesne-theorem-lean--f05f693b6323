@@ -24,10 +24,10 @@ does not log every Lean edit.
   `mainAssumptions_witness`, which shows that the standing assumptions are satisfiable; it is a
   sanity check, not a result of the paper.
 - **Lean repository and revision:** the planned public repository is
-  `igor-kortchemski/duquesne-theorem-lean` on GitHub. It is not published yet. All checks below
-  were run on development commit `5d1a604` (`5d1a6047f7db10e05ae143a7c244d0a899600e5a`), whose
-  Lean sources, configuration and manifest are identical to those of this repository's first
-  commit.
+  `igor-kortchemski/duquesne-theorem-lean` on GitHub. It is not published yet. The local Comparator run
+  below was made on this repository's first commit, `bbcbd72`
+  (`bbcbd72c3ca5f3d32275cf57c066807b0c84aafb`). The freeze and axiom checks and the audits were
+  made on development commit `5d1a604`, whose Lean code differs from it only in module comments.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`); random-trees-lean `v1.0.1`
   (`3fe0ebb65a83f140bcdc288df6a00d659476cba3`), imported as the Lake package `bgw` with root
@@ -305,11 +305,12 @@ published is the author's decision. Pages are those of the arXiv v3 PDF.
 
 ## Verification and assumptions
 
-All items concern development commit `5d1a604`, whose sources are identical to this
-repository's first commit, and were carried out on 16 December 2026. Their outputs are kept in
+The Comparator items concern this repository's first commit, `bbcbd72`; the freeze check and the
+audits concern development commit `5d1a604`, whose Lean code differs from it only in module
+comments. All were carried out on 16 December 2026. Their outputs are kept in
 the project's records, which are not part of the repository.
 
-- **Checked revision:** `5d1a6047f7db10e05ae143a7c244d0a899600e5a`, clean working tree, with
+- **Checked revision:** `bbcbd72c3ca5f3d32275cf57c066807b0c84aafb`, clean working tree, with
   Lean `v4.35.0`, Mathlib `56a0058…` and random-trees-lean `v1.0.1` (`3fe0ebb…`), pinned in
   `lake-manifest.json`. **passed**
 - **Build:** `lake build Challenge Solution` passed; `Solution` imports the whole library
@@ -415,9 +416,8 @@ No transcripts are included. No human line-by-line review of the proofs is claim
 
 No coverage obligation remains: all 17 in-scope results are proved. What remains open:
 
-1. **The release revision.** The public repository and its first commit are still to be
-   created. The Comparator run covered identical sources at development commit `5d1a604`; any
-   change to sources, dependencies or configuration requires the affected checks to be run
+1. **The release revision.** The public repository is still to be created. Any change to
+   sources, dependencies or configuration after `bbcbd72` requires the affected checks to be run
    again.
 2. **CI** has not run; it will run on the first push.
 3. **Comparator scope.** Remark 2 is not in the Challenge, so for it statement preservation rests
