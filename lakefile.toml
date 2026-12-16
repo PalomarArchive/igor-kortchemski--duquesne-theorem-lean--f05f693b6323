@@ -1,0 +1,29 @@
+name = "duquesne_theorem"
+version = "0.1.0"
+defaultTargets = ["DuquesneTheorem"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Mathlib v4.35.0
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "bgw"
+git = "https://github.com/igor-kortchemski/random-trees-lean.git"
+# random-trees-lean v1.0.1
+rev = "3fe0ebb65a83f140bcdc288df6a00d659476cba3"
+
+[[lean_lib]]
+name = "DuquesneTheorem"
+
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

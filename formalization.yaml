@@ -1,0 +1,348 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: A simple proof of Duquesne's theorem on contour processes of conditioned Galton–Watson trees
+  description: >-
+    Lean 4 formalization of the numbered results of "A simple proof of
+    Duquesne's theorem on contour processes of conditioned Galton–Watson trees"
+    by Igor Kortchemski. Fix θ in (1,2] and an offspring distribution μ on
+    {0, 1, 2, …} satisfying the standing assumptions: μ is critical (mean 1),
+    aperiodic (its support generates ℤ), and in the domain of attraction of a
+    θ-stable law in the sense of the paper's assumption (ii): either μ has
+    positive finite variance and θ = 2, or μ([j,∞)) = j^{−θ} L(j) for every
+    integer j ≥ 1 with L measurable and slowly varying. B is any norming
+    sequence: B_n > 0 for n large and W_n/B_n → X_1 in distribution, where
+    W_n = U_1 + ⋯ + U_n − n with U_i i.i.d. of law μ, and X is the spectrally
+    positive Lévy process with E[exp(−λX_t)] = exp(tλ^θ). Let p_s be the density
+    of X_s, q_s(x) = (x/s) p_s(−x), H the continuous-time height process of X,
+    N the Itô excursion measure of X above its infimum and ζ the lifetime of
+    the excursion. (W_n) also denotes the random walk with jump law
+    ν(k) = μ(k+1), ζ_j its hitting time of −j, φ_p(j) = P(ζ_j = p) and
+    φ*_p(j) = P(ζ_j ≥ p). Unless stated otherwise, each result assumes the
+    standing assumptions and, when it involves B, that B is a norming sequence.
+    Seventeen declarations are compared with a Mathlib-only statement file.
+    Theorem 3 (Duquesne): if t_n is a Galton–Watson tree with offspring law μ
+    conditioned to have n vertices, then P_μ(ζ = n) > 0 for all large n, and
+    ((B_n/n) H_{nt}(t_n), (B_n/n) C_{2nt}(t_n)), 0 ≤ t ≤ 1, with H(t_n) and
+    C(t_n) the interpolated height and contour functions, converges in
+    distribution in C([0,1], ℝ)² to (H_t, H_t), 0 ≤ t ≤ 1, under N(· | ζ = 1).
+    Lemma 4: for a in (0,1), ((B_n/n) H_{nt}(t_n)), 0 ≤ t ≤ a, converges in
+    distribution in C([0,a], ℝ) to (H_t), 0 ≤ t ≤ a, under N(· | ζ = 1).
+    Theorem 2 (Duquesne–Le Gall): if t_n has law P_μ(· | ζ ≥ n), then for every
+    T > 0, (W_⌊nt⌋(t_n)/B_n, (B_n/n) H_{nt}(t_n)), 0 ≤ t ≤ T, with W(t_n) the
+    Łukasiewicz path, converges in distribution in D([0,T], ℝ) × C([0,T], ℝ) to
+    (X_t, H_t), 0 ≤ t ≤ T, under N(· | ζ > 1). Proposition 6 (assuming only
+    θ in (1,2]): for a in (0,1) and Γ_a(x) = θ q_{1−a}(x) / ∫_{1−a}^∞ q_s(x) ds,
+    N(G Γ_a(X_a) | ζ > 1) = N(G | ζ = 1) for every bounded nonnegative
+    measurable functional G of (X_t, H_t), 0 ≤ t ≤ a. Lemma 3: for α > 0,
+    n φ_n(k) − q_1(k/B_n) and φ*_n(k) − ∫_1^∞ q_s(k/B_n) ds tend to 0 uniformly
+    in integers 1 ≤ k ≤ α B_n. Lemma 2 (Le Gall–Miermont): for a in (0,1), every
+    n ≥ 1 with P(ζ_1 = n) > 0 and every bounded nonnegative f,
+    E[f(W_0, …, W_⌊an⌋) | ζ_1 = n] = E[f(W_0, …, W_⌊an⌋) D | ζ_1 ≥ n], where
+    D = (φ_{n−⌊an⌋}(W_⌊an⌋ + 1)/φ_n(1)) / (φ*_{n−⌊an⌋}(W_⌊an⌋ + 1)/φ*_n(1)).
+    Theorem 1 (local limit theorem; it does not assume (ii) or aperiodicity):
+    if θ is in (1,2], μ is critical, the jump law ν is non-lattice and some
+    norming sequence exists, then there is an increasing norming sequence a_n
+    with a_n > 0 for n ≥ 1, and every such sequence satisfies
+    sup_k |a_n P(W_n = k) − p_1(k/a_n)| → 0 and a_n = n^{1/θ} l(n) for n ≥ 1
+    with l slowly varying. Lemma 1: P_μ(ζ = n) ∼ p_1(0)/(n B_n) and
+    P_μ(ζ ≥ n) ∼ θ p_1(0)/B_n. Remark 3 (instead of the standing assumptions):
+    if μ has mean in (1, ∞], μ(0) > 0 and μ is aperiodic, there are s in (0,1)
+    and c with μ'(k) = c s^k μ(k) satisfying the standing assumptions with
+    θ = 2 and P_μ'(· | ζ = n) = P_μ(· | ζ = n) for every n, and for some norming
+    sequence B of μ' the conclusion of Theorem 3 holds for μ with θ = 2.
+    Definition 2 (no standing assumption): for a law ρ on {0, 1, …} with mean
+    at most 1 and ρ(1) < 1, the Galton–Watson law exists, is the only
+    probability measure with the branching property, and is carried by finite
+    trees. Proposition 1: (W_0, …, W_{ζ_1}) has the law of the Łukasiewicz path
+    of a Galton–Watson tree with offspring law μ, and ζ_1 the law of its
+    number of vertices. Proposition 2 (Kemperman): P(ζ_j = n) = (j/n)
+    P(W_n = −j) for integers 1 ≤ j ≤ n. Proposition 3 (Potter bounds; no
+    standing assumption): for ε > 0 and L measurable and slowly varying, there
+    are C > 1 and N with C^{−1} x^{−ε} ≤ L(nx)/L(n) ≤ C x^ε for all integers
+    n ≥ N and real x ≥ 1. Remark 1: ν is non-lattice. Proposition 4 (assuming
+    only θ in (1,2]): for t > 0, under N(· | ζ > t) and given (X_s), s ≤ t, the
+    future (X_{t+s}), s ≥ 0, is the stable process started from X_t and killed
+    when it hits 0. Proposition 5 (assuming only θ in (1,2]): for x > 0,
+    T(x) = inf{t ≥ 0 : X_t < −x} is almost surely finite and has density
+    q_t(x) on t > 0. The seventeenth compared declaration checks that the
+    standing assumptions are satisfiable (the geometric law
+    μ(k) = 2^{−(k+1)}, with θ = 2). The repository also proves Remark 2: t_n,
+    with its graph distance multiplied by B_n/n and the uniform measure on its
+    vertices, converges in distribution to the θ-stable tree coded by H under
+    N(· | ζ = 1), for the rooted measured Gromov–Hausdorff–Prokhorov topology.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 60F17, 60G52, 05C05]
+sources:
+  - title: A simple proof of Duquesne's theorem on contour processes of conditioned Galton–Watson trees
+    authors: [Igor Kortchemski]
+    id: arXiv:1109.4138v3
+    type: paper
+    location: https://arxiv.org/abs/1109.4138v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published in Séminaire de Probabilités XLV, Lecture Notes in Math. 2078,
+      Springer (2013), 537–558. Numbering and locations follow arXiv v3. The
+      paper is not redistributed in this repository and is not covered by the
+      code license. Corrections to the paper are listed in
+      FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.0.1, commit 3fe0ebb65a83f140bcdc288df6a00d659476cba3,
+      imported as the package bgw with root namespace BGW. It supplies trees,
+      the Galton–Watson law, stable processes, their excursion measure and
+      height process, Skorokhod space and the Gromov–Hausdorff–Prokhorov
+      topology, and, in its own encoding, the Duquesne–Le Gall limit used for
+      Theorem 2, the identity of Proposition 6 and the results reused for
+      Definition 2, Propositions 3–5, Theorem 1 and Lemmas 1–3. The library
+      also proves a version of Duquesne's theorem
+      (BGW.StableTrees.ExactContour.tendsto_exactHeightContourLaw); the proofs
+      of Lemma 4 and Theorem 3 here do not use it or any other library limit
+      theorem for trees conditioned on their exact size, and follow the
+      paper's argument. The Challenge restates the definitions it needs with
+      Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in
+    Challenge.lean, are Theorem 1 (DuquesneTheorem.theorem1), Lemma 2
+    (DuquesneTheorem.lemma2), Proposition 6 (DuquesneTheorem.proposition6),
+    Theorem 2 (DuquesneTheorem.theorem2), Lemma 3 (DuquesneTheorem.lemma3),
+    Lemma 4 (DuquesneTheorem.lemma4), Theorem 3 (DuquesneTheorem.theorem3),
+    Definition 2 (DuquesneTheorem.definition2), Propositions 1–5
+    (DuquesneTheorem.proposition1 to DuquesneTheorem.proposition5), Remark 1
+    (DuquesneTheorem.remark1), Lemma 1 (DuquesneTheorem.lemma1), Remark 3
+    (DuquesneTheorem.remark3, in corrected form) and the satisfiability check
+    DuquesneTheorem.mainAssumptions_witness, which is not a result of the
+    paper. The Challenge imports only Mathlib and restates every definition
+    these statements reach. Its deliberate holes, excluded from the counts
+    below, are the seventeen statements and 83 construction lemmas reached
+    through definitions (extracted X._proof_N lemmas, proof fields and
+    IsProbabilityMeasure facts), each declared on its own line; there is no
+    definition hole. The repository proves all 17 numbered results in scope:
+    the compared ones and Remark 2 (DuquesneTheorem.remark2, rooted measured
+    Gromov–Hausdorff–Prokhorov convergence), which is outside the Challenge
+    because of its size. Definitions 1, 3 and 4 are encodings that assert
+    nothing; the commentary sentences of the remarks are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DuquesneTheorem.theorem3
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.lemma4
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.theorem2
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.proposition6
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.lemma3
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.lemma2
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.theorem1
+      file: DuquesneTheorem/Statements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.definition2
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.proposition1
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.proposition2
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.proposition3
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.remark1
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.lemma1
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.proposition4
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.proposition5
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.remark3
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+    - declaration: DuquesneTheorem.mainAssumptions_witness
+      file: DuquesneTheorem/OtherStatements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gpt-6.2-sol, gpt-6.3-astra]
+      framework: Claude Code coordinator with Claude subagents and workers, Kimi and GPT proof workers, and a GPT statement reviewer
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
+        were drafted, audited and read back by agents and frozen before proof
+        work; every proof was checked against the frozen statements and
+        re-audited by a model of a different family from its author.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, remarks by their precise
+        mathematical claims, preserving hypotheses, quantifiers and boundary
+        cases; build on random-trees-lean, but prove Lemma 4 and Theorem 3 by
+        the paper's argument, not by the library's version of Duquesne's
+        theorem; when a printed statement is false, prove the corrected
+        statement and record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, the author of the paper. Claude Opus 5.5
+    coordinated, drafted the statements, integrated the work, wrote the
+    Comparator Challenge and proved Definition 2 and Propositions 3–6; Kimi
+    K3.1 Pro (through Open Math OS) proved Theorems 1 and 2, Lemmas 1–3,
+    Propositions 1 and 2, Remarks 1–3 and the satisfiability check; GPT-6.2 Sol
+    proved Lemma 4 and Theorem 3. Claude Sonnet 5.5 made statement audits,
+    blind read-backs and the re-audits of the proofs by Kimi and GPT; GPT-6.2
+    Sol audited the main statements; GPT-6.3 Astra reviewed the main
+    statements blind; Kimi K3.1 Pro re-audited the proofs by Claude. Agent
+    audits are not human peer review, and no human line-by-line review of the
+    proofs is claimed.
+fidelity:
+  divergences: >-
+    The paper's assumption (ii) misdescribes the domain of attraction (it
+    misses laws of infinite variance in the Gaussian domain and allows finite
+    variance with θ < 2): Theorem 1 assumes instead that a norming sequence
+    exists, and the other results keep (ii) with θ = 2 in the finite-variance
+    case and with L measurable; their extension to the whole domain of
+    attraction is not formally verified. Remark 3 is false as printed when
+    μ(0) = 0; it is proved with μ(0) > 0 and aperiodicity, and the limit has
+    θ = 2 with a norming sequence of the critical tilt. Lemma 2 assumes
+    P(ζ_1 = n) > 0. Theorem 2 is proved on [0,T] for every T > 0 (the paper's
+    display mixes t ≥ 0 and 0 ≤ t ≤ 1). Theorem 3 also asserts that
+    P_μ(ζ = n) > 0 for all large n. Every result involving B holds for every
+    norming sequence, not only the paper's increasing one, and Theorem 1 (ii)
+    and (iii) for every increasing positive norming sequence. Proposition 6
+    takes functionals on D([0,a], ℝ) × C([0,a], ℝ) instead of D([0,a], ℝ²).
+    Remark 2 is proved for the rooted measured Gromov–Hausdorff–Prokhorov
+    topology, stronger than the paper's Gromov–Hausdorff claim. Definition 2
+    adds that the Galton–Watson law is carried by finite trees. Lemma 4 and
+    Theorem 3 follow the paper's argument; the other results reuse
+    random-trees-lean theorems rather than the paper's written proofs.
+    FORMALIZATION_REPORT.md records every difference, the eight corrections to
+    the paper and the steps of the paper not checked in Lean.
+review:
+  status: agent-audited; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - Claude Sonnet 5.5 statement audits, blind read-backs and proof re-audits
+    - GPT-6.2 Sol statement audit of the main results
+    - GPT-6.3 Astra blind statement review
+    - Kimi K3.1 Pro proof re-audits
+  notes: >-
+    The statements were audited by Claude Sonnet 5.5 and, for Theorems 2 and 3,
+    Lemma 4 and Proposition 6, by GPT-6.2 Sol, and read back blind by Claude
+    Sonnet 5.5. GPT-6.3 Astra reviewed the seven statements of Statements.lean
+    blind, from the paper's source and the elaborated statements only, and
+    found the problem with Theorem 1's hypothesis, which was corrected. The
+    author ratified the statements of all 17 results before proof work. Every proof was
+    re-audited by a model of a different family from its author. On 16
+    December 2026 a local run of the Comparator tools (statement comparison,
+    axiom check, leanchecker and NanoDa replay) passed on the sources of this
+    repository's first commit, at development commit 5d1a604. CI has not run
+    yet, and the official Palomar preflight has not been run.
+alignment:
+  namespace: DuquesneTheorem
+  statements:
+    - source: Definition 2
+      lean: DuquesneTheorem.definition2
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+      note: Existence and uniqueness of the Galton–Watson law, plus finiteness of the tree almost surely.
+    - source: Proposition 1
+      lean: DuquesneTheorem.proposition1
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+      note: Equality in law tested on every finite list of integers and on every value of ζ.
+    - source: Proposition 2
+      lean: DuquesneTheorem.proposition2
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+    - source: Proposition 3
+      lean: DuquesneTheorem.proposition3
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+      note: L measurable.
+    - source: Remark 1
+      lean: DuquesneTheorem.remark1
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+    - source: Theorem 1
+      lean: DuquesneTheorem.theorem1
+      module: DuquesneTheorem.Statements
+      status: proved
+      note: Hypothesis that a norming sequence exists (standard domain of attraction); (ii) and (iii) for every increasing positive norming sequence.
+    - source: Lemma 1
+      lean: DuquesneTheorem.lemma1
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+      note: For every norming sequence B, with n^{1/θ} h(n) written B_n.
+    - source: Lemma 2
+      lean: DuquesneTheorem.lemma2
+      module: DuquesneTheorem.Statements
+      status: proved in corrected form
+      note: Assumes P(ζ_1 = n) > 0.
+    - source: Proposition 4
+      lean: DuquesneTheorem.proposition4
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+    - source: Proposition 5
+      lean: DuquesneTheorem.proposition5
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+    - source: Proposition 6
+      lean: DuquesneTheorem.proposition6
+      module: DuquesneTheorem.Statements
+      status: proved
+      note: Functionals on D([0,a], ℝ) × C([0,a], ℝ).
+    - source: Theorem 2
+      lean: DuquesneTheorem.theorem2
+      module: DuquesneTheorem.Statements
+      status: proved
+      note: For every horizon T > 0 and every norming sequence.
+    - source: Lemma 3
+      lean: DuquesneTheorem.lemma3
+      module: DuquesneTheorem.Statements
+      status: proved
+      note: For every norming sequence.
+    - source: Lemma 4
+      lean: DuquesneTheorem.lemma4
+      module: DuquesneTheorem.Statements
+      status: proved
+      note: For every norming sequence; proved by the paper's argument.
+    - source: Theorem 3
+      lean: DuquesneTheorem.theorem3
+      module: DuquesneTheorem.Statements
+      status: proved
+      note: Also asserts P_μ(ζ = n) > 0 for all large n; every norming sequence; proved by the paper's argument.
+    - source: Remark 2
+      lean: DuquesneTheorem.remark2
+      module: DuquesneTheorem.OtherStatements
+      status: proved
+      note: Rooted measured Gromov–Hausdorff–Prokhorov topology (stronger than Gromov–Hausdorff); not in the Challenge.
+    - source: Remark 3
+      lean: DuquesneTheorem.remark3
+      module: DuquesneTheorem.OtherStatements
+      status: proved in corrected form
+      note: Adds μ(0) > 0 and aperiodicity; the limit has θ = 2 and a norming sequence of the critical tilt.
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.

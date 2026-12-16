@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "A simple proof of Duquesne's theorem on contour processes of conditioned Galton–Watson trees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/duquesne-theorem-lean
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Galton–Watson trees
+  - stable Lévy processes
+  - scaling limits
+  - stable trees
+abstract: >-
+  Lean 4 formalization of "A simple proof of Duquesne's theorem on contour
+  processes of conditioned Galton–Watson trees" by Igor Kortchemski
+  (arXiv:1109.4138v3). All 17 statements of the paper that assert something
+  (Theorems 1–3, Lemmas 1–4, Propositions 1–6, Remarks 1–3 and the existence
+  claim of Definition 2) are proved, Remark 3 in corrected form; among them
+  Duquesne's theorem (Theorem 3), proved along the paper's argument. The proofs
+  use only the axioms propext, Classical.choice and Quot.sound. Produced with
+  AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: A simple proof of Duquesne's theorem on contour processes of conditioned Galton–Watson trees
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    collection-title: Séminaire de Probabilités XLV
+    collection-type: book
+    journal: Lecture Notes in Mathematics
+    volume: 2078
+    publisher:
+      name: Springer
+    year: 2013
+    start: 537
+    end: 558
+    url: https://arxiv.org/abs/1109.4138v3
