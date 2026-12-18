@@ -20,7 +20,10 @@ project:
     ν(k) = μ(k+1), ζ_j its hitting time of −j, φ_p(j) = P(ζ_j = p) and
     φ*_p(j) = P(ζ_j ≥ p). Unless stated otherwise, each result assumes the
     standing assumptions and, when it involves B, that B is a norming sequence.
-    Seventeen declarations are compared with a Mathlib-only statement file.
+    Comparator checks 100 declarations against a Mathlib-only statement file:
+    seventeen principal ones (sixteen results of the paper and a
+    satisfiability check) and 83 construction lemmas reached through the
+    definitions.
     Theorem 3 (Duquesne): if t_n is a Galton–Watson tree with offspring law μ
     conditioned to have n vertices, then P_μ(ζ = n) > 0 for all large n, and
     ((B_n/n) H_{nt}(t_n), (B_n/n) C_{2nt}(t_n)), 0 ≤ t ≤ 1, with H(t_n) and
@@ -49,7 +52,10 @@ project:
     P_μ(ζ ≥ n) ∼ θ p_1(0)/B_n. Remark 3 (instead of the standing assumptions):
     if μ has mean in (1, ∞], μ(0) > 0 and μ is aperiodic, there are s in (0,1)
     and c with μ'(k) = c s^k μ(k) satisfying the standing assumptions with
-    θ = 2 and P_μ'(· | ζ = n) = P_μ(· | ζ = n) for every n, and for some norming
+    θ = 2 and P_μ'(· | ζ = n) = P_μ(· | ζ = n) for every n with
+    P_μ(ζ = n) > 0 (the two laws have the same sizes of positive probability;
+    at the other sizes both are the default Dirac mass at the one-vertex
+    tree, so the Lean equality holds for every n), and for some norming
     sequence B of μ' the conclusion of Theorem 3 holds for μ with θ = 2.
     Definition 2 (no standing assumption): for a law ρ on {0, 1, …} with mean
     at most 1 and ρ(1) < 1, the Galton–Watson law exists, is the only
@@ -65,7 +71,7 @@ project:
     future (X_{t+s}), s ≥ 0, is the stable process started from X_t and killed
     when it hits 0. Proposition 5 (assuming only θ in (1,2]): for x > 0,
     T(x) = inf{t ≥ 0 : X_t < −x} is almost surely finite and has density
-    q_t(x) on t > 0. The seventeenth compared declaration checks that the
+    q_t(x) on t > 0. The seventeenth principal declaration checks that the
     standing assumptions are satisfiable (the geometric law
     μ(k) = 2^{−(k+1)}, with θ = 2). The repository also proves Remark 2: t_n,
     with its graph distance multiplied by B_n/n and the uniform measure on its

@@ -43,7 +43,7 @@ $\varphi^*_n(j)=P(\zeta_j\ge n)$, and $q_s(x)=(x/s)\,p_s(-x)$ with $p_s$ the den
 | Theorem 1 | [`theorem1`](DuquesneTheorem/Statements.lean#L46) | (local limit theorem) for a centred non-lattice walk with jumps in $\mathbb N\cup\{-1\}$ that admits a norming sequence: an increasing one $a_n$ exists, and every such $a_n$ satisfies $\sup_k\lvert a_nP(Y_n=k)-p_1(k/a_n)\rvert\to0$ and $a_n=n^{1/\theta}l(n)$ with $l$ slowly varying |
 | Lemma 1 | [`lemma1`](DuquesneTheorem/OtherStatements.lean#L89) | $P_\mu(\zeta=n)\sim p_1(0)/(nB_n)$ and $P_\mu(\zeta\ge n)\sim\theta p_1(0)/B_n$ |
 | Remark 2 | [`remark2`](DuquesneTheorem/OtherStatements.lean#L125) | $t_n$, with graph distance multiplied by $B_n/n$ and uniform measure, converges in distribution to the $\theta$-stable tree for the rooted measured Gromov–Hausdorff–Prokhorov topology |
-| Remark 3, corrected | [`remark3`](DuquesneTheorem/OtherStatements.lean#L137) | if $\mu$ has mean $>1$, $\mu(0)>0$ and is aperiodic, a critical tilt $\mu'(k)=cs^k\mu(k)$, $s\in(0,1)$, satisfies the assumptions with $\theta=2$ and gives the same conditioned trees, so Theorem 3 holds for $\mu$ with $\theta=2$ and a norming sequence of $\mu'$ |
+| Remark 3, corrected | [`remark3`](DuquesneTheorem/OtherStatements.lean#L137) | if $\mu$ has mean $>1$, $\mu(0)>0$ and is aperiodic, a critical tilt $\mu'(k)=cs^k\mu(k)$, $s\in(0,1)$, satisfies the assumptions with $\theta=2$ and gives the same conditioned trees at every size of positive probability, so Theorem 3 holds for $\mu$ with $\theta=2$ and a norming sequence of $\mu'$ |
 
 The paper's assumption (ii) describes the domain of attraction incorrectly: it misses part of the
 Gaussian domain and allows finite variance with $\theta<2$. Theorem 1 therefore takes the standard

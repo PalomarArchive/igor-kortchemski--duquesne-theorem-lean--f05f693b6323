@@ -177,13 +177,19 @@ later difference says so.
   supercritical case as well".
 - **Formalization:** if the mean of `μ` is in `(1, ∞]`, `μ(0) > 0` and `μ` is aperiodic, then
   there are `s ∈ (0, 1)` and `c` with `μ'(k) = c s^k μ(k)` critical, `μ'` satisfies the standing
-  assumptions with `θ = 2`, `P_{μ'}(· | ζ = n) = P_μ(· | ζ = n)` for every `n`, and for some
+  assumptions with `θ = 2`, `P_{μ'}(· | ζ = n) = P_μ(· | ζ = n)` for every `n` with
+  `P_μ(ζ = n) > 0`, and for some
   norming sequence `B` of `μ'`, `P_μ(ζ = n) > 0` for large `n` and Theorem 3's convergence holds
   for `μ` with `θ = 2`.
 - **Reason:** correction. If `μ(0) = 0`, every member of the exponential family gives mass `0`
   to `0`, so none is critical (unless it is `δ_1`) and `t_n` is undefined. When `μ(0) > 0`, the
   tilt has exponential moments, hence finite variance, and the limit is Brownian whatever the
   tail of `μ`.
+- **Size convention:** `μ` and `μ'` have the same support, so `P_μ(ζ = n) > 0` if and only if
+  `P_{μ'}(ζ = n) > 0`. Sizes of probability zero can occur for small `n` (for example `n = 2`
+  when `μ` gives masses `1/5`, `2/5`, `2/5` to `0`, `2`, `3`); there both `exactTreeLaw`s are the
+  default Dirac mass at the one-vertex tree, so the Lean equality is stated for every `n`. The
+  convergence part asserts that `P_μ(ζ = n) > 0` for all large `n`.
 - **Mathematical effect:** an added hypothesis and a specified conclusion. The subcritical
   sentences of the remark are commentary and are not formalized.
 
@@ -361,9 +367,10 @@ the project's records, which are not part of the repository.
   Palomar report**.
   - Configuration `comparator.json` (SHA-256
     `5c98870b8ce1c0436fef000f43bc322b9542c13cc2dfb8f485503ccbc7d69d91`).
-  - Compared theorems: the 17 declarations `definition2`, `proposition1`–`proposition6`,
-    `theorem1`–`theorem3`, `lemma1`–`lemma4`, `remark1`, `remark3` and
-    `mainAssumptions_witness`.
+  - Compared theorems: 100 declarations, namely the 17 principal declarations `definition2`,
+    `proposition1`–`proposition6`, `theorem1`–`theorem3`, `lemma1`–`lemma4`, `remark1`, `remark3`
+    (sixteen results of the paper) and `mainAssumptions_witness`, and the 83 construction lemmas
+    below.
   - Holes: 83 construction lemmas reached through definitions (extracted `X._proof_N` lemmas,
     proof fields and `IsProbabilityMeasure` facts), each declared on its own line in the
     Challenge. No definition hole.
